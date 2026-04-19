@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control Interactivo ESP32</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <h2>Panel de Control</h2>
+    
+    <div class="control-group">
+      <p>LED PRINCIPAL <span id="dot1" class="status-dot"></span></p>
+      <button class="btn on" onclick="enviar('L1_ON')">ON</button>
+      <button class="btn off" onclick="enviar('L1_OFF')">OFF</button>
+    </div>
+
+    <div class="control-group">
+      <p>LED AUXILIAR <span id="dot2" class="status-dot"></span></p>
+      <button class="btn on" onclick="enviar('L2_ON')">ON</button>
+      <button class="btn off" onclick="enviar('L2_OFF')">OFF</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

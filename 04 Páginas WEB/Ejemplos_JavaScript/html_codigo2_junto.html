@@ -1,0 +1,97 @@
+<!-- https://jsfiddle.net/ -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persona Interactiva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        input {
+            padding: 8px;
+            width: 80%;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Información de Persona</h2>
+        <p id="info"></p>
+
+        <input type="text" id="nuevoNovio" placeholder="Escribe nuevo nombre">
+        <br>
+        <button onclick="cambiarNovio()">Cambiar novio</button>
+    </div>
+
+    <script>
+        let persona = {
+            nombre: "Ximena",
+            edad: 22,
+            novio: "X",
+            cambiar: function(nuevoNombre) {
+                this.novio = nuevoNombre;
+                mostrarInfo();
+            }
+        };
+
+        function mostrarInfo() {
+            document.getElementById("info").innerText =
+                `Nombre: ${persona.nombre}\nEdad: ${persona.edad}\nNovio: ${persona.novio}`;
+        }
+
+        function cambiarNovio() {
+            const nuevo = document.getElementById("nuevoNovio").value;
+            if (nuevo.trim() !== "") {
+                persona.cambiar(nuevo);
+                document.getElementById("nuevoNovio").value = "";
+            }
+        }
+
+        mostrarInfo();
+    </script>
+</body>
+</html>

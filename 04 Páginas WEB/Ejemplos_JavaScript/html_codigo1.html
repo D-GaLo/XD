@@ -1,0 +1,105 @@
+<!-- https://jsfiddle.net/ -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primer código en JS</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #4e73df, #1cc88a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    #numero {
+      font-size: 50px;
+      font-weight: bold;
+      margin: 20px 0;
+      color: #4e73df;
+    }
+
+    .botones {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .sumar {
+      background-color: #1cc88a;
+      color: white;
+    }
+
+    .restar {
+      background-color: #e74a3b;
+      color: white;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Contador</h2>
+    <p id="numero">0</p>
+
+    <div class="botones">
+      <button class="sumar" onclick="sumar()">Sumar</button>
+      <button class="restar" onclick="restar()">Restar</button>
+    </div>
+  </div>
+
+  <script>
+    let contador = 0;
+
+    function actualizarPantalla() {
+      document.getElementById("numero").innerText = contador;
+    }
+
+    function sumar() {
+      contador++;
+      actualizarPantalla();
+    }
+
+    function restar() {
+      contador--;
+      actualizarPantalla();
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+html {
+	font-family: Arial;
+	display: inline-block;
+	margin: 0px auto;
+	text-align: center;
+}
+h2 { 
+	font-size: 5.0rem;
+	color: #cd2626;
+}
+p {
+	font-size: 2.0rem; 
+}
+
+#miTexto {
+    font-size: 30px;
+	font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: black; /* Color inicial del texto */
+}

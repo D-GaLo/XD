@@ -1,0 +1,67 @@
+---------------------------------------------------------------------------------------
+MariaDB (mySQL):
+
+---INSTALACIÓN---
+
+1. Actualizar paquetes en raspberry
+	sudo apt update
+	sudo apt upgrade
+    
+2. Instalar MariaDB
+    	sudo apt install mariadb-server
+    
+3. Configuramos la instalación
+    	sudo mysql_secure_installation
+		--Escribir una contraseña
+		--Eliminar los usuarios anónimos [Y]
+		--No permitir el acceso a la raíz de forma remota [Y]
+		--Eliminar la base de datos de pruebas [Y]
+		--Recargar priviliegios de tablas [Y]
+
+4. Se prueba la instalación
+    	systemctl status mariadb.service 
+        "Active: Running"
+
+
+
+---USO---
+
+0. Acceder como root
+	mysql -uroot -p
+
+1. Crear usuario:
+	CREATE USER "vazzvel"@"localhost" IDENTIFIED BY "12345pass";
+	GRANT ALL PRIVILEGES ON *.* TO "vazzvel"@"localhost";
+	FLUSH PRIVILEGES;
+
+2. Entrar a MariaDB:
+	sudo mysql -u vazzvel -p
+	pass: 12345pass
+
+3. Crear, borrar o mostrar bases de datos:
+	CREATE DATABASE PruebaClase;
+	DROP DATABASE PruebaClase;
+	SHOW DATABASES;
+
+4.0 Manejar tablas:
+	4.1 Entrar a la base de datos creada
+		USE PruebaClase;
+	4.2 Crear tablas en las bases de datos
+		CREATE TABLE datos (ID_DATOS MEDIUMINT AUTO_INCREMENT,IDclient char(20) NOT NULL,Temp FLOAT NOT NULL,Hum FLOAT NOT NULL,LDR FLOAT NOT NULL,Fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,PRIMARY KEY (ID_DATOS));     
+	4.3 Mostrar las tablas creadas
+		SHOW TABLES;
+
+
+
+nd	4.4 Mostrar características tablas
+		DESCRIBE datos;
+	4.5 Insertar dato
+		INSERT INTO datos (IDclient, Temp, Hum, LDR) VALUES ("Hola",3.1,4.2,7.8);  
+	4.6 Mostrar contenido de tabla
+		SELECT * FROM datos;
+	4.7 Vaciar tabla
+		TRUNCATE datos;
+
+
+
+

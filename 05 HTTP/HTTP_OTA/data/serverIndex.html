@@ -1,0 +1,83 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>Servidor OTA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<!--Se incluye la librería jQuery desde un CDN de Google para simplificar el manejo de eventos y realizar peticiones AJAX.-->
+<script src='https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
+
+<!--Se crea un formulario que utiliza el método POST para enviar datos al servidor y especifica la acción como "#" (es decir, la misma página)
+Se establece el atributo enctype='multipart/form-data' para permitir la subida de archivos binarios-->
+<form method='POST' action='#' enctype='multipart/form-data' id='upload_form'>
+    <p>Por favor, sube tu archivo .bin</p>
+    <!--Hay un mensaje para el usuario y un campo de entrada de archivo-->
+    <input type='file' name='update' id='file' onchange='sub(this)' style=display:none>
+    <!--Se utiliza un <label> para el campo de entrada de archivo, 
+        lo que permite personalizar la apariencia del botón de selección de archivo-->
+    <label id='file-input' for='file'> Seleccionar archivo...</label>
+    <!--Se añade un botón de submit <input type='submit'> con el valor "Actualizar"-->
+    <input type='submit' class=btn value='Actualizar'>
+    <br><br>
+    <!--Se añaden elementos <div> para mostrar el progreso de la actualización-->
+    <div id='prg'></div>
+    <br>
+    <!--el id "prgbar" contiene un <div> interno con el id "bar", que se utiliza como barra de progreso visual-->
+    <div id='prgbar'>
+        <div id='bar'></div>
+    </div><br>
+</form>
+
+<script>
+    //Función ejecuta cuando se selecciona un archivo. 
+    //Esta función actualiza el texto del <label> para mostrar el nombre del archivo seleccionado.
+    function sub(obj) {
+        var fileName = obj.value.split('\\\\');
+        document.getElementById('file-input').innerHTML = fileName[fileName.length - 1];
+    };
+    //Se utiliza jQuery para manejar el evento de envío del formulario
+    $('form').submit(function (e) {
+        //se previene el comportamiento predeterminado del formulario para manejarlo de forma asíncrona
+        e.preventDefault();
+        //se crea un objeto FormData para enviarlos al servidor a través de una petición AJAX con jQuery
+        var form = $('#upload_form')[0];
+        var data = new FormData(form);
+        $.ajax({
+            //La petición AJAX se realiza a la ruta "/update"
+            url: '/update',
+            type: 'POST',
+            data: data,
+            //Se configura la petición AJAX para enviar datos binarios (contentType: false)
+            //y no procesar los datos automáticamente (processData: false)
+            contentType: false,
+            processData: false,
+            //Se utiliza un objeto xhr personalizado para manejar el progreso de la carga del archivo
+            //Se actualiza la barra de progreso
+            //Se muestra el progreso en texto mientras se carga el archivo
+            xhr: function () {
+                var xhr = new window.XMLHttpRequest();
+                xhr.upload.addEventListener('progress', function (evt) {
+                    if (evt.lengthComputable) {
+                        var per = evt.loaded / evt.total;
+                        $('#prg').html('progress: ' + Math.round(per * 100) + '%');
+                        $('#bar').css('width', Math.round(per * 100) + '%');
+                    }
+                }, false);
+                return xhr;
+            },
+            //En la función de éxito (success), se imprime un mensaje en la consola indicando que la actualización fue exitosa
+            success: function (d, s) {
+                console.log('success!')
+            },
+            //En la función de error (error), se maneja cualquier error que ocurra durante la petición AJAX,
+            //aunque en este código en particular, no se realiza ninguna acción específica en caso de error
+            error: function (a, b, c) {
+            }
+        });
+    });
+</script>
+
+</html>

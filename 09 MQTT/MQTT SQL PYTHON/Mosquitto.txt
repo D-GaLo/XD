@@ -1,0 +1,29 @@
+-------------------------------------------------------------------------------------
+Sobre MQTT mosquitto:
+
+---INSTALACIÓN---
+1. Comando para actualizar el sistema
+	sudo apt update
+	sudo apt upgrade
+
+2. Instalar el servicio de cliente de Mosquitto
+	sudo apt install mosquitto mosquitto-clients
+
+3. Para iniciar el servicio de Mosquitto cuando se enciende la Raspberry
+	sudo systemctl enable mosquitto.service
+
+4. Comprobar al servicio
+	sudo systemctl status mosquitto: “active (running)”
+
+
+---USO---
+
+
+1. Suscribirse a un tópico:
+	mosquitto_sub -h localhost -t ClaseIoT/Sensores/LDR
+
+2. Publicar en un tópico:
+	mosquitto_pub -d -h localhost -p 1883 -t "ClaseIoT/Actuadores/Leds" -m "1"
+
+
+

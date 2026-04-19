@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LED Virtual con JS</title>
+<!-- Agregamos un cache para forzar que cargue el CSS -->
+<link rel="stylesheet" href="css4.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>LED Virtual</h2>
+    <div id="led" class="led"></div>
+    <p>Estado: <span id="estado">Apagado</span></p>
+
+    <button onclick="encenderLED()">Encender</button>
+    <button onclick="apagarLED()">Apagar</button>
+    <button onclick="alternarLED()">Alternar</button>
+</div>
+
+<script src="codigo4.js"></script>
+</body>
+</html>

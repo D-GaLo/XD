@@ -1,0 +1,26 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>Servidor OTA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<form name=loginForm>
+    <h1>Servidor OTA</h1>
+    <input name=userid placeholder='User ID'>
+    <input name=pwd placeholder=Password type=Password>
+    <input type=submit onclick=check(this.form) class=btn value=Login>
+</form>
+
+<script>
+    //Define una función llamada check que toma un argumento form
+    function check(form) {
+        //Se verifica userid y pwd, si son correctos se abre /serverIndex, si no manda error
+        if (form.userid.value == 'admin' && form.pwd.value == 'admin') { window.open('/serverIndex') }
+        else { alert('Error Password or Username') }
+    }
+</script>
+
+</html>
